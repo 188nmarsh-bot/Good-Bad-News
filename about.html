@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | Good / Bad News</title>
+
+  <meta name="description" content="Learn about Good / Bad News, our mission, community voting, and how we bring together multiple perspectives on the world's biggest stories." />
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #000;
+      color: #fff;
+      line-height: 1.7;
+    }
+
+    header {
+      background: #000;
+      border-bottom: 2px solid #ffd400;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .brand {
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .brand span {
+      color: #ffd400;
+    }
+
+    .back-button {
+      color: #ffd400;
+      border: 1px solid #ffd400;
+      padding: 10px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .back-button:hover {
+      background: #ffd400;
+      color: #000;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 50px 20px;
+    }
+
+    .eyebrow {
+      color: #ffd400;
+      font-weight: 800;
+      letter-spacing: 2px;
+      font-size: 14px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.15;
+      margin: 15px 0;
+    }
+
+    h2 {
+      color: #ffd400;
+      margin-top: 0;
+    }
+
+    p {
+      color: #d0d0d0;
+      font-size: 17px;
+    }
+
+    .panel {
+      background: #0a0a0a;
+      border: 1px solid #ffd400;
+      border-radius: 20px;
+      padding: 25px;
+      margin: 30px 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 25px 0;
+    }
+
+    .feature {
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .feature h3 {
+      color: #ffd400;
+    }
+
+    .votes {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 30px 0;
+    }
+
+    .vote {
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-weight: bold;
+    }
+
+    .good {
+      background: #173b1c;
+      color: #7df08d;
+    }
+
+    .mixed {
+      background: #ffd400;
+      color: #000;
+    }
+
+    .bad {
+      background: #3f1616;
+      color: #ff8f8f;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      border-top: 1px solid #333;
+      color: #999;
+    }
+
+    @media (max-width: 700px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      Good / <span>Bad</span> News
+    </div>
+
+    <a href="/" class="back-button">
+      ← Back to News
+    </a>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="eyebrow">ABOUT US</div>
+
+  <h1>The news is reported. You decide what it means.</h1>
+
+  <p>One story. Multiple sources. Your perspective.</p>
+
+  <section class="panel">
+    <h2>Our Mission</h2>
+
+    <p>
+      Good / Bad News was created to give people a
+      different way to experience the news. Rather
+      than telling you what to think, we bring together
+      coverage from multiple news sources and give you
+      the opportunity to form your own opinion.
+    </p>
+
+    <p>
+      We believe that understanding the world begins
+      with exploring different perspectives, asking
+      questions, and looking beyond a single headline.
+    </p>
+  </section>
+
+  <h2>How It Works</h2>
+
+  <div class="grid">
+
+    <div class="feature">
+      <h3>📰 Compare Coverage</h3>
+      <p>
+        Explore how different news organizations
+        report on the same story.
+      </p>
+    </div>
+
+    <div class="feature">
+      <h3>📊 Understand Impact</h3>
+      <p>
+        Discover developing stories through our
+        impact scores, trending indicators, and
+        news coverage analysis.
+      </p>
+    </div>
+
+    <div class="feature">
+      <h3>🗳️ Share Your Perspective</h3>
+      <p>
+        Vote on stories and see how the community
+        feels about the events shaping our world.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="votes">
+    <span class="vote good">Good</span>
+    <span class="vote mixed">Mixed</span>
+    <span class="vote bad">Bad</span>
+  </div>
+
+  <section class="panel">
+    <h2>Why Good / Bad News?</h2>
+
+    <p>
+      News affects everyone differently. What one
+      person considers good news, another may see
+      as bad news. Our platform gives readers a
+      space to express those different perspectives.
+    </p>
+
+    <p>
+      Our goal is to encourage curiosity, informed
+      discussion, and a better understanding of
+      the stories shaping our lives.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>Our News Sources</h2>
+
+    <p>
+      Good / Bad News aggregates news coverage from
+      third-party publishers. We provide links to
+      original reporting so readers can explore
+      stories directly from their respective sources.
+    </p>
+
+    <p>
+      Community votes reflect reader opinions.
+      Impact scores are platform-generated indicators,
+      not independent fact-checking ratings or
+      guarantees of a story's accuracy.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  &copy; Good / Bad News. All rights reserved.
+</footer>
+
+</body>
+</html>

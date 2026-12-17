@@ -170,63 +170,17 @@ function chooseBestTime(group) {
   return group[0].time;
 }
 
+function escapeStoryText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
 function makeSummary(group) {
   const first = group[0];
-  const sourceCount = group.length;
-  const category = first?.category || "World";
-
-  const words = [
-    ...new Set(
-      group.flatMap(item => [
-        ...getImportantWords(item.title),
-        ...(item.keywords || []).map(k => k.toLowerCase())
-      ])
-    )
-  ];
-
-  const joined = words.join(" ");
-
-  let topic = "this story";
-
-  if (joined.includes("ceasefire") || joined.includes("peace") || joined.includes("diplomat")) {
-    topic = "ceasefire and diplomatic efforts";
-  } else if (joined.includes("market") || joined.includes("stocks") || joined.includes("economy") || joined.includes("inflation")) {
-    topic = "economic and market developments";
-  } else if (joined.includes("ai") || joined.includes("technology") || joined.includes("software") || joined.includes("chip")) {
-    topic = "technology and artificial intelligence developments";
-  } else if (joined.includes("flood") || joined.includes("disaster") || joined.includes("evacuation") || joined.includes("rescue")) {
-    topic = "emergency response and public safety concerns";
-  } else if (joined.includes("election") || joined.includes("government") || joined.includes("president") || joined.includes("senate") || joined.includes("congress")) {
-    topic = "political developments";
-  } else if (joined.includes("health") || joined.includes("medical") || joined.includes("disease") || joined.includes("hospital")) {
-    topic = "health and medical developments";
-  }
-
-  let opening = "";
-
-  if (sourceCount >= 5) {
-    opening = `Multiple major outlets are tracking ${topic}`;
-  } else if (sourceCount >= 2) {
-    opening = `Several sources are reporting on ${topic}`;
-  } else {
-    opening = `A developing report is focused on ${topic}`;
-  }
-
-  let ending = "";
-
-  if (category === "Business") {
-    ending = "as investors, businesses, and consumers watch for broader economic effects.";
-  } else if (category === "Tech") {
-    ending = "as the technology sector continues to move quickly and attract public attention.";
-  } else if (category === "Health") {
-    ending = "with possible implications for public health, treatment, or medical research.";
-  } else if (category === "Politics") {
-    ending = "as officials, voters, and institutions respond to the latest developments.";
-  } else {
-    ending = "as the situation continues to develop and draw wider attention.";
-  }
-
-  return `${opening}, ${ending}`;
+  const count = group.length;
+  // Describe available coverage without inventing facts or copying RSS excerpts.
+  return `${count} linked ${count === 1 ? "report" : "reports"}. Read the original reporting below for details and context.`;
 }
 
 function getStoryId(story) {
@@ -286,7 +240,6 @@ async function loadCommunityVotes(story) {
       loaded: true
     };
 
-    updateVoteDisplays();
   } catch (error) {
     console.error("Community vote loading failed:", error);
   }
@@ -298,6 +251,7 @@ async function loadAllCommunityVotes() {
   await Promise.all(
     stories.map(story => loadCommunityVotes(story))
   );
+  updateVoteDisplays();
 }
 
 async function voteStory(storyId, voteType) {
@@ -537,7 +491,10 @@ let currentOpenStoryId = null;
 
 function getComments(storyId) {
   const saved = localStorage.getItem(`comments-${storyId}`);
-  return saved ? JSON.parse(saved) : [];
+  try {
+    const parsed = saved ? JSON.parse(saved) : [];
+    return Array.isArray(parsed) ? parsed.filter(c => c && typeof c === "object") : [];
+  } catch { return []; }
 }
 
 function saveComments(storyId, comments) {
@@ -555,13 +512,13 @@ function renderComments(storyId) {
   // Update comment count
   if (title) {
     title.innerText =
-      `Community Comments (${comments.length})`;
+      `Comments on this device (${comments.length})`;
   }
 
   if (comments.length === 0) {
     list.innerHTML = `
       <p class="no-comments">
-        No comments yet. Be the first.
+        No comments saved on this device yet.
       </p>
     `;
     return;
@@ -572,11 +529,11 @@ function renderComments(storyId) {
       <div class="comment-card">
 
         <div class="comment-header">
-          <strong>${comment.name}</strong>
-          <span>${comment.time}</span>
+          <strong>${escapeStoryText(comment.name)}</strong>
+          <span>${escapeStoryText(comment.time)}</span>
         </div>
 
-        <p>${comment.text}</p>
+        <p>${escapeStoryText(comment.text)}</p>
 
         <div class="comment-footer">
           <button
@@ -585,7 +542,7 @@ function renderComments(storyId) {
             onclick="event.preventDefault();
                      event.stopPropagation();
                      likeComment('${storyId}', ${index})">
-            👍 ${comment.likes}
+            👍 ${Number(comment.likes) || 0}
           </button>
         </div>
       </div>
@@ -657,32 +614,8 @@ function likeComment(storyId, index) {
 const NEWS_REFRESH_MINUTES = 10;
 
 async function refreshNewsFeed() {
-  console.log("Refreshing news feed...");
-
-  try {
-    if (typeof loadRSSFeeds === "function") {
-      await loadRSSFeeds();
-    } else if (typeof loadNews === "function") {
-      await loadNews();
-    } else if (typeof fetchNews === "function") {
-      await fetchNews();
-    } else {
-      console.warn("No RSS refresh function found.");
-      return;
-    }
-
-    window.allStories = groupArticlesIntoStories(window.rawArticles || []);
-
-    renderTopStory(window.allStories);
-    renderTrending(window.allStories);
-    renderFeed(window.allStories);
-
-    await loadAllCommunityVotes();
-
-    console.log("News feed refreshed.");
-  } catch (error) {
-    console.error("Auto-refresh failed:", error);
-  }
+  if (document.hidden || currentOpenStoryId) return;
+  if (typeof loadRealNews === "function") await loadRealNews();
 }
 
 setInterval(refreshNewsFeed, NEWS_REFRESH_MINUTES * 60 * 1000);

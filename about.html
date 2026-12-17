@@ -4,10 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Good / Bad News</title>
+  <title>About Us | Good / Bad News</title>
+  <meta name="description" content="Learn how Good / Bad News combines news coverage, original analysis and community voting." />
 
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YEFL0T5HE5"></script>
+  <!-- Google Consent Mode -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -16,9 +16,19 @@
       'analytics_storage': 'denied',
       'ad_storage': 'denied',
       'ad_user_data': 'denied',
-      'ad_personalization': 'denied'
+      'ad_personalization': 'denied',
+      'wait_for_update': 500
     });
 
+    gtag('consent', 'default', {
+      'analytics_storage': 'granted',
+      'region': ['US']
+    });
+  </script>
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YEFL0T5HE5"></script>
+  <script>
     gtag('js', new Date());
     gtag('config', 'G-YEFL0T5HE5');
   </script>
@@ -233,9 +243,7 @@
     <div class="feature">
       <h3>📊 Understand Impact</h3>
       <p>
-        Discover developing stories through our
-        impact scores, trending indicators, and
-        news coverage analysis.
+        Explore developing stories through coverage indicators and editorial analysis.
       </p>
     </div>
 
@@ -284,16 +292,28 @@
 
     <p>
       Community votes reflect reader opinions.
-      Impact scores are platform-generated indicators,
+      Coverage indicators are platform-generated estimates of reporting activity,
       not independent fact-checking ratings or
       guarantees of a story's accuracy.
     </p>
   </section>
 
+  <section class="panel">
+    <h2>The Breakdown: Original Analysis</h2>
+    <p>Our editorial section explores the context behind headlines, the people affected, competing perspectives and questions that remain unanswered. Analysis is separate from our automatically aggregated news feed.</p>
+    <p>We aim to distinguish verified facts from interpretation, link to supporting sources and acknowledge uncertainty. We welcome corrections and do not treat community opinion as evidence that a claim is true.</p>
+    <p><a href="/" style="color:#ffd400">Explore The Breakdown on our homepage</a></p>
+  </section>
+  <section class="panel">
+    <h2>Community Voting</h2>
+    <p>Good, Mixed and Bad votes represent the opinions of participating readers, not a scientific poll or a representative sample of the public. News coverage and voting results may change over time.</p>
+    <p>Questions, corrections or suggestions? <a href="/contact.html" style="color:#ffd400">Contact us.</a></p>
+  </section>
 </main>
 
 <footer>
-  &copy; Good / Bad News. All rights reserved.
+  &copy; Good / Bad News. All rights reserved.<br>
+    <a href="/" style="color:#ffd400">Home</a> | <a href="/privacy.html" style="color:#ffd400">Privacy Policy</a> | <a href="/contact.html" style="color:#ffd400">Contact</a>
 </footer>
 
 </body>

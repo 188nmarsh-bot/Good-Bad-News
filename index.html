@@ -1,10 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Good / Bad News</title>
+  <title>Good / Bad News | News, Perspectives and Community Voting</title>
+  <meta name="description" content="Explore news coverage, compare sources and share your perspective through community voting and original explainers." />
+  <link rel="canonical" href="https://thegoodbadnews.com/" />
 
   <!-- Google Consent Mode -->
   <script>
@@ -545,6 +546,12 @@ header {
     align-items: flex-start;
   }
 }
+  
+.breakdown { margin-bottom: 28px; }
+.breakdown h2 { color: #ffd400; margin: 0 0 12px; }
+.breakdown p { color: #d0d0d0; line-height: 1.6; }
+.breakdown article { border-top: 1px solid #333; padding: 16px 0 0; }
+.breakdown h3 { margin: 0; }
   </style>
 </head>
 <body>
@@ -567,6 +574,16 @@ header {
 
   <div class="container">
     <section id="feed-page">
+      <section class="panel breakdown" aria-labelledby="breakdown-heading">
+        <div class="eyebrow">Original perspective</div>
+        <h2 id="breakdown-heading">The Breakdown</h2>
+        <p>Beyond the headline: explore the trade-offs, context and questions behind the news.</p>
+        <article>
+          <h3>Why good news and bad news aren't always opposites</h3>
+          <p>A new housing development can give more families a place to live while increasing demand on local roads and schools. A new technology can make work easier while changing the skills workers need. The same event can have different consequences for different people.</p>
+          <p>Before voting, consider who benefits, who bears the costs, whether the effects are immediate or long-term, and what remains uncertain. A mixed vote can reflect competing outcomes rather than indecision. Our community votes capture reader perspectives, not a verdict on the accuracy of reporting.</p>
+        </article>
+      </section>
      <div class="grid">
   <section class="panel top-story" id="top-story-container"></section>
 
@@ -751,8 +768,8 @@ header {
         <div class="top-story-image-wrapper">
           <img
             class="top-story-image"
-            src="${topStory.image}"
-            alt="${topStory.title}"
+            src="${escapeStoryText(topStory.image)}"
+            alt="${escapeStoryText(topStory.title)}"
           />
         </div>
         `
@@ -761,12 +778,12 @@ header {
 
     ${renderVoteBox(topStory)}
 
-    <h1>${topStory.title}</h1>
-    <p>${topStory.summary}</p>
+    <h1>${escapeStoryText(topStory.title)}</h1>
+    <p>${escapeStoryText(topStory.summary)}</p>
 
     <div class="why-box">
       <div class="eyebrow">Why it matters</div>
-      <p>${topStory.why}</p>
+      <p>${escapeStoryText(topStory.why)}</p>
     </div>
 
     <div class="impact-badge ${impactClass}">
@@ -777,8 +794,8 @@ header {
     <div class="meta" style="margin-top:18px;">
       <span>${getGrowthLabel(topStory)}</span>
       <span>${topStory.sources.length} sources covering this</span>
-      <span>${topStory.category}</span>
-      <span>${topStory.time}</span>
+      <span>${escapeStoryText(topStory.category)}</span>
+      <span>${escapeStoryText(topStory.time)}</span>
     </div>
   `;
 
@@ -810,13 +827,13 @@ function renderTalkingAbout(stories) {
            onclick="openStoryById('${getStoryId(story)}')">
 
         ${story.image
-          ? `<img src="${story.image}"
-                  alt="${story.title}"
+          ? `<img src="${escapeStoryText(story.image)}"
+                  alt="${escapeStoryText(story.title)}"
                   class="talking-story-image">`
           : ""}
 
         <div class="talking-story-content">
-          <h3>${story.title}</h3>
+          <h3>${escapeStoryText(story.title)}</h3>
           <p>${story.totalVotes} community votes</p>
         </div>
       </div>
@@ -869,7 +886,7 @@ function renderTrending(list = getStoryList()) {
 
     card.innerHTML = `
       <div class="badge ${badgeClass}">${communityLabel}</div>
-      <h3>${story.title}</h3>
+      <h3>${escapeStoryText(story.title)}</h3>
       <small>${growthLabel} • ${story.sources.length} sources</small>
     `;
 
@@ -909,7 +926,7 @@ function renderTrending(list = getStoryList()) {
    story.image
   ? `
   <div class="story-image-wrapper">
-    <img class="story-image" src="${story.image}" alt="${story.title}" />
+    <img class="story-image" src="${escapeStoryText(story.image)}" alt="${escapeStoryText(story.title)}" />
   </div>
   `
       : ""
@@ -917,12 +934,12 @@ function renderTrending(list = getStoryList()) {
 
   ${renderVoteBox(story)}
 
-  <h2>${story.title}</h2>
-  <p>${story.summary}</p>
+  <h2>${escapeStoryText(story.title)}</h2>
+  <p>${escapeStoryText(story.summary)}</p>
 
   <div class="why-box">
     <div class="eyebrow">Why</div>
-    <p>${story.why}</p>
+    <p>${escapeStoryText(story.why)}</p>
   </div>
 
   <div class="why-box">
@@ -935,8 +952,8 @@ function renderTrending(list = getStoryList()) {
   <div class="meta">
     <span>${growthLabel}</span>
     <span>${story.sources.length} sources</span>
-    <span>${story.category}</span>
-    <span>${story.time}</span>
+    <span>${escapeStoryText(story.category)}</span>
+    <span>${escapeStoryText(story.time)}</span>
   </div>
 
   <div class="compare">Compare coverage →</div>
@@ -966,14 +983,15 @@ function openStory(story) {
   document.getElementById("story-title").textContent = story.title;
   document.getElementById("story-image").innerHTML =
   story.image
-    ? `<img class="story-page-image" src="${story.image}" alt="${story.title}" />`
+    ? `<img class="story-page-image" src="${escapeStoryText(story.image)}" alt="${escapeStoryText(story.title)}" />`
     : "";
+  document.getElementById("story-summary").textContent = story.summary || "";
   document.getElementById("story-why").textContent = story.why;
 
   document.getElementById("story-meta").innerHTML =
-    `${growthLabel} • ${story.sources.length} sources • ${story.category} • ${story.time} • <span class="impact-badge ${impactClass}">${impactIcon} ${impactLabel} (${impactScore})</span>
+    `${growthLabel} • ${story.sources.length} sources • ${escapeStoryText(story.category)} • ${escapeStoryText(story.time)} • <span class="impact-badge ${impactClass}">${impactIcon} ${impactLabel} (${impactScore})</span>
     <br><br>
-    <a href="${groundNewsSearchUrl}" target="_blank" style="color:#ffd400; text-decoration:none; font-weight:800;">
+    <a href="${groundNewsSearchUrl}" target="_blank" rel="noopener noreferrer" style="color:#ffd400; text-decoration:none; font-weight:800;">
       Compare on Ground News →
     </a>`;
 
@@ -985,11 +1003,11 @@ function openStory(story) {
     div.className = "source-card";
 
     div.innerHTML = `
-      <h3>${source.name}</h3>
-      <p>${source.headline}</p>
+      <h3>${escapeStoryText(source.name)}</h3>
+      <p>${escapeStoryText(source.headline)}</p>
 
       <div class="source-meta">
-        <a href="${source.url}" target="_blank" style="color:#ffd400; text-decoration:none;">
+        <a href="${escapeStoryText(source.url)}" target="_blank" rel="noopener noreferrer" style="color:#ffd400; text-decoration:none;">
           Read from source →
         </a>
       </div>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Good / Bad News | News, Perspectives and Community Voting</title>
-  <meta name="description" content="Explore news coverage, compare sources and share your perspective through community voting and original explainers." />
+  <meta name="description" content="Explore news coverage, compare sources and share your perspective through community voting and linked news coverage." />
   <link rel="canonical" href="https://thegoodbadnews.com/" />
 
   <!-- Google Consent Mode -->
@@ -575,20 +575,17 @@ header {
   <div class="container">
     <section id="feed-page">
       <section class="panel breakdown" aria-labelledby="breakdown-heading">
-        <div class="eyebrow">Original perspective</div>
+        <div class="eyebrow">We report. You decide.</div>
         <h2 id="breakdown-heading">The Breakdown</h2>
-        <p>Beyond the headline: explore the trade-offs, context and questions behind the news.</p>
-        <article>
-          <h3>Why good news and bad news aren't always opposites</h3>
-          <p>A new housing development can give more families a place to live while increasing demand on local roads and schools. A new technology can make work easier while changing the skills workers need. The same event can have different consequences for different people.</p>
-          <p>Before voting, consider who benefits, who bears the costs, whether the effects are immediate or long-term, and what remains uncertain. A mixed vote can reflect competing outcomes rather than indecision. Our community votes capture reader perspectives, not a verdict on the accuracy of reporting.</p>
-        </article>
+        <p>Explore the headlines, compare linked reporting and decide for yourself whether the news is good, mixed or bad. Coverage is automatically grouped and may be incomplete.</p>
+        <a href="/editorial-policy.html" style="color:#ffd400">Our editorial standards</a>
       </section>
      <div class="grid">
   <section class="panel top-story" id="top-story-container"></section>
 
   <aside class="panel">
     <div class="eyebrow">Trending Now</div>
+    <small>Ranked by report count and recency.</small>
     <div class="trending-list" id="trending-container"></div>
   </aside>
 </div>
@@ -631,7 +628,7 @@ header {
        <p id="story-summary"></p>
 
        <div class="why-box">
-       <div class="eyebrow">Why it matters</div>
+       <div class="eyebrow">About this coverage</div>
        <p id="story-why"></p>
        </div>
 
@@ -644,7 +641,7 @@ header {
 
   <div class="comments-header">
     <div class="eyebrow" id="comments-title">
-      Community Comments (0)
+      Comments on this device (0)
     </div>
   </div>
 
@@ -699,9 +696,9 @@ header {
   }
 
   function getImpactLabel(score) {
-    if (score >= 60) return "High Impact";
-    if (score >= 35) return "Medium Impact";
-    return "Low Impact";
+    if (score >= 60) return "High Coverage Score";
+    if (score >= 35) return "Medium Coverage Score";
+    return "Low Coverage Score";
   }
 
   function getImpactClass(score) {
@@ -721,18 +718,18 @@ header {
     timeText.includes("just now");
 
   if (sourceCount >= 7 || (impactScore >= 60 && isRecent)) {
-    return "🔥 Rapidly Developing";
+    return "Multiple reports";
   }
 
   if (sourceCount >= 4 || impactScore >= 35) {
-    return "⚡ Trending Fast";
+    return "Coverage available";
   }
 
   if (isRecent) {
-    return "Developing";
+    return "Recent report";
   }
 
-  return "Watching";
+  return "Earlier or undated report";
 }
 
   function getStoryList() {
@@ -761,6 +758,7 @@ header {
 
   container.innerHTML = `
     <div class="eyebrow">Top Story</div>
+    <small>Selected by report count and recency, not sentiment.</small>
 
     ${
       topStory.image
@@ -782,7 +780,7 @@ header {
     <p>${escapeStoryText(topStory.summary)}</p>
 
     <div class="why-box">
-      <div class="eyebrow">Why it matters</div>
+      <div class="eyebrow">About this coverage</div>
       <p>${escapeStoryText(topStory.why)}</p>
     </div>
 
@@ -793,7 +791,7 @@ header {
 
     <div class="meta" style="margin-top:18px;">
       <span>${getGrowthLabel(topStory)}</span>
-      <span>${topStory.sources.length} sources covering this</span>
+      <span>${topStory.sources.length} linked reports</span>
       <span>${escapeStoryText(topStory.category)}</span>
       <span>${escapeStoryText(topStory.time)}</span>
     </div>
@@ -867,13 +865,13 @@ function renderTrending(list = getStoryList()) {
 
     if (votes.total > 0 && votes.loaded) {
       if (votes.good > votes.bad && votes.good > votes.mixed) {
-        communityLabel = "Good";
+        communityLabel = "Readers: Good";
         badgeClass = "good";
       } else if (votes.bad > votes.good && votes.bad > votes.mixed) {
-        communityLabel = "Bad";
+        communityLabel = "Readers: Bad";
         badgeClass = "bad";
       } else {
-        communityLabel = "Mixed";
+        communityLabel = votes.mixed > votes.good && votes.mixed > votes.bad ? "Readers: Mixed" : "Readers: Tied";
       }
     }
 
@@ -887,7 +885,7 @@ function renderTrending(list = getStoryList()) {
     card.innerHTML = `
       <div class="badge ${badgeClass}">${communityLabel}</div>
       <h3>${escapeStoryText(story.title)}</h3>
-      <small>${growthLabel} • ${story.sources.length} sources</small>
+      <small>${growthLabel} • ${story.sources.length} linked reports</small>
     `;
 
     container.appendChild(card);
@@ -938,12 +936,12 @@ function renderTrending(list = getStoryList()) {
   <p>${escapeStoryText(story.summary)}</p>
 
   <div class="why-box">
-    <div class="eyebrow">Why</div>
+    <div class="eyebrow">About this coverage</div>
     <p>${escapeStoryText(story.why)}</p>
   </div>
 
   <div class="why-box">
-    <div class="eyebrow">Impact</div>
+    <div class="eyebrow">Coverage score</div>
     <div class="impact-badge ${impactClass}">
       ${impactLabel} (${impactScore})
     </div>
@@ -951,7 +949,7 @@ function renderTrending(list = getStoryList()) {
 
   <div class="meta">
     <span>${growthLabel}</span>
-    <span>${story.sources.length} sources</span>
+    <span>${story.sources.length} linked reports</span>
     <span>${escapeStoryText(story.category)}</span>
     <span>${escapeStoryText(story.time)}</span>
   </div>
@@ -974,8 +972,7 @@ function openStory(story) {
   const impactIcon = impactScore >= 60 ? "🔥" : impactScore >= 35 ? "⚡" : "•";
   const growthLabel = getGrowthLabel(story);
 
-  const groundNewsSearchUrl =
-    "https://ground.news/search?q=" + encodeURIComponent(story.title);
+
 
   document.getElementById("story-badge").innerHTML = "";
   document.getElementById("story-vote-box").innerHTML = renderVoteBox(story);
@@ -986,14 +983,10 @@ function openStory(story) {
     ? `<img class="story-page-image" src="${escapeStoryText(story.image)}" alt="${escapeStoryText(story.title)}" />`
     : "";
   document.getElementById("story-summary").textContent = story.summary || "";
-  document.getElementById("story-why").textContent = story.why;
+  document.getElementById("story-why").textContent = "This story is automatically grouped from linked news reports. Read the original sources for facts and context. Coverage scores reflect report count and recency, not importance or accuracy.";
 
   document.getElementById("story-meta").innerHTML =
-    `${growthLabel} • ${story.sources.length} sources • ${escapeStoryText(story.category)} • ${escapeStoryText(story.time)} • <span class="impact-badge ${impactClass}">${impactIcon} ${impactLabel} (${impactScore})</span>
-    <br><br>
-    <a href="${groundNewsSearchUrl}" target="_blank" rel="noopener noreferrer" style="color:#ffd400; text-decoration:none; font-weight:800;">
-      Compare on Ground News →
-    </a>`;
+    `${growthLabel} • ${story.sources.length} linked reports • ${escapeStoryText(story.category)} • ${escapeStoryText(story.time)} • <span class="impact-badge ${impactClass}">${impactIcon} ${impactLabel} (${impactScore})</span>`;
 
   const sourceList = document.getElementById("source-list");
   sourceList.innerHTML = "";
@@ -1028,6 +1021,7 @@ function openStory(story) {
 }
 
   function closeStory() {
+    currentOpenStoryId = null;
     document.getElementById("story-page").classList.add("hidden");
     document.getElementById("feed-page").classList.remove("hidden");
 
@@ -1145,6 +1139,7 @@ function showLoadingState() {
   if (topStory) {
     topStory.innerHTML = `
       <div class="eyebrow">Top Story</div>
+    <small>Selected by report count and recency, not sentiment.</small>
       <p style="color:#ffd400;">Loading real stories...</p>
     `;
   }
@@ -1194,6 +1189,8 @@ function showLoadingState() {
       text-decoration: none;
       font-weight: bold;
     ">About Us</a>
+
+    <a href="/editorial-policy.html" style="color:#ffd400; text-decoration:none; font-weight:bold;">Editorial Standards</a>
 
     <a href="/privacy.html" style="
       color: #ffd400;

@@ -66,96 +66,15 @@ function scoreImpactFromGroup(group) {
   return sourceScore + timeScore;
 }
 
-function countSignals(words, signals) {
-  let count = 0;
-  const joined = words.join(" ").toLowerCase();
-
-  signals.forEach((word) => {
-    if (joined.includes(word)) count++;
-  });
-
-  return count;
-}
-
 function articlesBelongTogether(articleA, articleB) {
   const titleA = normalizeText(articleA.title);
   const titleB = normalizeText(articleB.title);
-
-  const titleOverlap = wordOverlapScore(titleA, titleB);
-  const keywordOverlap = keywordOverlapScore(articleA, articleB);
-
-  const wordsA = getImportantWords(titleA);
-  const wordsB = getImportantWords(titleB);
-
-  const uniqueWords = new Set([...wordsA, ...wordsB]);
-  const overlapRatio =
-    uniqueWords.size === 0 ? 0 : titleOverlap / uniqueWords.size;
-
-  const sameCategory = articleA.category === articleB.category;
-
-  // Exact-ish match, even if category guessing differs
-  if (titleOverlap >= 3 && overlapRatio >= 0.25) return true;
-
-  // Strong keyword match
-  if (keywordOverlap >= 3) return true;
-
-  // Same category can group with slightly weaker match
-  if (sameCategory && titleOverlap >= 2 && overlapRatio >= 0.2) return true;
-
-  return false;
-}
-
-function detectLabel(category, words, impactScore = 0) {
-  const badSignals = [
-    "flood", "disaster", "evacuation", "evacuations", "stocks", "markets",
-    "crash", "loss", "war", "attack", "killed", "dead", "violence",
-    "explosion", "fire", "strike", "missile", "bomb", "injured", "death",
-    "outbreak", "hostage", "sanctions", "collapse", "drop", "dropped"
-  ];
-
-  const goodSignals = [
-    "ceasefire", "peace", "breakthrough", "cure", "recovery",
-    "agreement", "rescue", "aid", "growth", "improves", "improve",
-    "success", "win", "wins", "reduce", "decline", "support",
-    "treaty", "help", "helped", "saving", "saved", "advance"
-  ];
-
-  let badCount = countSignals(words, badSignals);
-  let goodCount = countSignals(words, goodSignals);
-
-  if (category === "Business") badCount += 1;
-  if (category === "Politics") badCount += 1;
-  if (category === "Health") goodCount += 1;
-  if (category === "Tech") goodCount += 1;
-
-  if (impactScore >= 60) {
-    badCount += 1;
-  }
-
-  if (goodCount > badCount) return "Good";
-  if (badCount > goodCount) return "Bad";
-
-  if (category === "Health" || category === "Tech") return "Good";
-  return "Bad";
-}
-
-function makeWhy(label, category) {
-  if (label === "Good" && category === "World") {
-    return "This story suggests progress, relief, or reduced harm.";
-  }
-  if (label === "Good" && category === "Tech") {
-    return "This story points to innovation or a potentially beneficial breakthrough.";
-  }
-  if (label === "Bad" && category === "Business") {
-    return "This story signals instability, losses, or economic uncertainty.";
-  }
-  if (label === "Bad" && category === "World") {
-    return "This story involves disruption, danger, or humanitarian harm.";
-  }
-  if (label === "Bad" && category === "Politics") {
-    return "This story points to conflict, instability, or political tension.";
-  }
-  return "This story was labeled based on its likely overall impact.";
+  if (titleA && titleA === titleB) return true;
+  const a = new Set(getImportantWords(titleA));
+  const b = new Set(getImportantWords(titleB));
+  const overlap = [...a].filter(word => b.has(word)).length;
+  const union = new Set([...a, ...b]).size;
+  return overlap >= 4 && union > 0 && overlap / union >= 0.5;
 }
 
 function chooseBestHeadline(group) {
@@ -177,10 +96,18 @@ function escapeStoryText(value) {
 }
 
 function makeSummary(group) {
-  const first = group[0];
-  const count = group.length;
-  // Describe available coverage without inventing facts or copying RSS excerpts.
-  return `${count} linked ${count === 1 ? "report" : "reports"}. Read the original reporting below for details and context.`;
+  const report = group.find(item =>
+    typeof item.summary === "string" && item.summary.trim() &&
+    item.source && !/^Google News/i.test(item.source)
+  );
+  if (report) {
+    const description = report.summary.trim().replace(/\s+/g, " ");
+    const excerpt = description.length > 240
+      ? description.slice(0, 240).replace(/\s+\S*$/, "") + "…"
+      : description;
+    return `Publisher description (${report.source}): ${excerpt} — Not independently verified by Good / Bad News.`;
+  }
+  return "No publisher description available. Read the linked reporting for details.";
 }
 
 function getStoryId(story) {
@@ -191,7 +118,7 @@ function getStoryId(story) {
 
 /* COMMUNITY VOTING SYSTEM */
 
-const communityVoteCache = {};
+const communityVoteCache = Object.create(null);
 const pendingVotes = new Set();
 
 function getVoterId() {
@@ -429,7 +356,7 @@ function groupArticlesIntoStories(rawArticles) {
     let matchedGroup = null;
 
     for (const group of groups) {
-      const matchesExisting = group.some(existing =>
+      const matchesExisting = group.every(existing =>
         articlesBelongTogether(article, existing)
       );
 
@@ -449,15 +376,6 @@ function groupArticlesIntoStories(rawArticles) {
   return groups.map((group) => {
     const first = group[0];
 
-    const allWords = [
-      ...new Set(
-        group.flatMap(item => [
-          ...getImportantWords(item.title),
-          ...(item.keywords || []).map(k => k.toLowerCase())
-        ])
-      )
-    ];
-
    const impactScore = scoreImpactFromGroup(group);
 
 return {
@@ -467,13 +385,14 @@ return {
   time: chooseBestTime(group),
   impactScore: impactScore,
   summary: makeSummary(group),
-  why: "Readers vote on whether this story feels good, bad, or mixed.",
+  why: `${group.length} linked reports from ${new Set(group.map(item => normalizeText(item.source || "Unknown source"))).size} named sources. Reports may share original reporting; this is not independent verification.`,
   image: group.find(item => item.image)?.image || "",
   sources: group.map((item) => ({
   name: item.source,
   headline: item.title,
   url: item.url,
-  image: item.image || ""
+  image: item.image || "",
+   summary: item.summary || ""
 }))
     };
   });
@@ -604,7 +523,7 @@ function likeComment(storyId, index) {
 
   if (!comments[index]) return;
 
-  comments[index].likes += 1;
+  comments[index].likes = (Number(comments[index].likes) || 0) + 1;
 
   saveComments(storyId, comments);
   renderComments(storyId);

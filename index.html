@@ -596,6 +596,7 @@ header {
   <button onclick="filterByCategory('World', this)">World</button>
   <button onclick="filterByCategory('Tech', this)">Tech</button>
   <button onclick="filterByCategory('Business', this)">Business</button>
+  <button onclick="window.location.href='/archive'">Archive</button>
   <button onclick="window.location.href='/about.html'">About Us</button>
 </div>
     </div>
@@ -651,6 +652,12 @@ header {
           <div id="story-vote-box"></div>
           <p class="story-kicker" id="story-kicker"></p>
           <h1 id="story-title"></h1>
+          <div id="story-sharing" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;">
+            <button type="button" id="share-story-button" class="back-button" disabled>Share story</button>
+            <button type="button" id="copy-story-button" class="back-button" disabled>Copy link</button>
+            <a id="archive-story-link" hidden style="color:#ffd400">Permanent story page →</a>
+          </div>
+          <small id="story-sharing-status" role="status" style="color:#aaa"></small>
           <div id="story-image"></div>
           <h2>Reported information</h2>
           <p id="story-summary"></p>
@@ -951,9 +958,60 @@ function createSourceCard(source) {
   return card;
 }
 
+let shareRequestNumber = 0;
+async function prepareStorySharing(story) {
+  const requestNumber = ++shareRequestNumber;
+  const share = document.getElementById("share-story-button");
+  const copy = document.getElementById("copy-story-button");
+  const anchor = document.getElementById("archive-story-link");
+  const status = document.getElementById("story-sharing-status");
+  share.disabled = copy.disabled = true;
+  anchor.hidden = true;
+  anchor.removeAttribute("href");
+  status.textContent = "Checking permanent story link...";
+  try {
+    const title = story.title.normalize("NFKC").trim().toLowerCase().replace(/\s+/g, " ");
+    const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(title));
+    const id = Array.from(new Uint8Array(bytes)).map(n => n.toString(16).padStart(2, "0")).join("").slice(0, 32);
+    const url = new URL("/archive?story=" + id, "https://thegoodbadnews.com").href;
+    let available = false;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const response = await fetch("/archive?story=" + id + "&check=1", {cache:"no-store"});
+      if (requestNumber !== shareRequestNumber) return;
+      if (response.ok && (await response.json()).available) {available = true;break;}
+      if (attempt === 0) await new Promise(resolve => setTimeout(resolve, 1200));
+    }
+    if (requestNumber !== shareRequestNumber) return;
+    if (!available) throw new Error("Not archived yet");
+    async function copyLink() {
+      try {
+        await navigator.clipboard.writeText(url);
+        if (requestNumber === shareRequestNumber) status.textContent = "Link copied.";
+      } catch {
+        if (requestNumber === shareRequestNumber) status.textContent = url;
+      }
+    }
+    copy.onclick = copyLink;
+    share.onclick = async () => {
+      if (navigator.share) {
+        try { await navigator.share({title:story.title,url}); }
+        catch (error) { if (error.name !== "AbortError") await copyLink(); }
+      } else await copyLink();
+    };
+    anchor.href = url;
+    anchor.hidden = false;
+    share.disabled = copy.disabled = false;
+    status.textContent = "";
+  } catch (error) {
+    if (requestNumber === shareRequestNumber) status.textContent =
+      "Permanent link not available yet. Refresh the live feed and try again.";
+  }
+}
+
 function openStory(story) {
   if (!story) return;
   currentOpenStoryId = getStoryId(story);
+  prepareStorySharing(story);
 
   document.getElementById("story-vote-box").innerHTML = renderVoteBox(story);
   document.getElementById("story-title").textContent = story.title;
@@ -1000,6 +1058,7 @@ function openStory(story) {
 }
 
   function closeStory() {
+    shareRequestNumber++;
     currentOpenStoryId = null;
     document.getElementById("story-page").classList.add("hidden");
     document.getElementById("feed-page").classList.remove("hidden");

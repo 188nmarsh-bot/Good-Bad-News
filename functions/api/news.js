@@ -72,7 +72,7 @@ const RSS_TIMEOUT = 5000;
 
 /* MAIN NEWS API */
 
-export async function onRequest() {
+export async function onRequest(context) {
   try {
     const results = await Promise.allSettled(
       FEEDS.map(feed => fetchRSS(feed))
@@ -115,6 +115,12 @@ export async function onRequest() {
           }
         }
       );
+    }
+
+    // Keep news available even if archive storage is temporarily unavailable.
+    if (context.env.DB) {
+      context.waitUntil(saveCoverageArchive(context.env.DB, finalArticles)
+        .catch(error => console.warn("Archive save failed:", error.message)));
     }
 
     return new Response(
@@ -554,4 +560,71 @@ function guessCategory(title = "") {
   }
 
   return "World";
+}
+
+
+/* COVERAGE ARCHIVE — trusted RSS data only, never visitor-submitted content. */
+function archiveNormalize(value) {
+  return String(value || "").toLowerCase().replace(/[^\w\s]/g, "")
+    .replace(/\s+/g, " ").trim();
+}
+const ARCHIVE_STOP_WORDS = new Set([
+  "the", "a", "an", "and", "or", "but", "if", "then", "than", "to", "for",
+  "of", "in", "on", "at", "by", "with", "from", "into", "after", "before",
+  "over", "under", "as", "is", "are", "was", "were", "be", "been", "being",
+  "this", "that", "these", "those", "it", "its", "their", "his", "her",
+  "new", "says", "say", "amid", "during"
+]);
+function archiveWords(title) {
+  return new Set(archiveNormalize(title).split(" ")
+    .filter(w => w.length > 2 && !ARCHIVE_STOP_WORDS.has(w)));
+}
+function archiveMatches(a, b) {
+  const ta = archiveNormalize(a.title), tb = archiveNormalize(b.title);
+  if (ta && ta === tb) return true;
+  const aa = archiveWords(ta), bb = archiveWords(tb);
+  const overlap = [...aa].filter(w => bb.has(w)).length;
+  const union = new Set([...aa, ...bb]).size;
+  return overlap >= 4 && union > 0 && overlap / union >= 0.5;
+}
+function archiveHeadlineScore(article) {
+  return Math.min(article.title.toLowerCase().split(/\s+/).length, 5)
+    + (article.title.length > 40 ? 1 : 0);
+}
+async function archiveId(title) {
+  const normalized = title.normalize("NFKC").trim().toLowerCase().replace(/\s+/g, " ");
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(normalized));
+  return Array.from(new Uint8Array(bytes)).map(n => n.toString(16).padStart(2, "0")).join("").slice(0, 32);
+}
+async function saveCoverageArchive(db, reports) {
+  const groups = [];
+  for (const report of reports) {
+    const group = groups.find(g => g.every(existing => archiveMatches(report, existing)));
+    if (group) group.push(report);
+    else groups.push([report]);
+  }
+  const rows = await Promise.all(groups.map(async group => {
+    const headline = [...group].sort((a,b) => archiveHeadlineScore(b) - archiveHeadlineScore(a))[0].title;
+    const voteId = archiveNormalize(headline).replace(/\s+/g, "-").slice(0, 80);
+    if (!voteId) return null;
+    const sources = group.slice(0, 20).map(a => ({
+      name: String(a.source || "Unknown source").slice(0, 200),
+      headline: String(a.title).slice(0, 500),
+      url: safeUrl(a.link)
+    })).filter(a => a.url);
+    if (!sources.length) return null;
+    return [await archiveId(headline), voteId, headline.slice(0, 500),
+      group[0].category || "World", group[0].pubDate || "", JSON.stringify(sources)];
+  }));
+  const validRows = rows.filter(Boolean);
+  const statements = [];
+  // Six parameters per row; stay below the 100-parameter D1 statement limit.
+  for (let i = 0; i < validRows.length; i += 15) {
+    const batch = validRows.slice(i, i + 15);
+    statements.push(db.prepare(
+      "INSERT OR IGNORE INTO coverage_archive (id, vote_id, title, category, published_at, sources_json) VALUES "
+      + batch.map(() => "(?,?,?,?,?,?)").join(",")
+    ).bind(...batch.flat()));
+  }
+  if (statements.length) await db.batch(statements);
 }

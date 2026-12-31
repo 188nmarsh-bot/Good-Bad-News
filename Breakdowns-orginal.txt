@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>News Explained: Original Breakdowns | Good / Bad News</title>
+<meta name="description" content="Understand the mechanisms behind news headlines: federal government funding, interest rates and import tariffs. Neutral explainers with primary sources and worked examples.">
+<link rel="canonical" href="https://thegoodbadnews.com/breakdowns.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="News Explained | Good / Bad News">
+<meta property="og:description" content="Neutral, sourced background explainers for understanding the news.">
+<meta property="og:url" content="https://thegoodbadnews.com/breakdowns.html">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#000;color:#f6f6f6;font:17px/1.7 Arial,Helvetica,sans-serif}
+header{border-bottom:2px solid #ffd400}nav{max-width:1150px;margin:auto;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:18px 22px}
+.brand{color:#fff;text-decoration:none;font-size:27px;font-weight:800;margin-right:auto}.brand span,a{color:#ffd400}
+nav a:not(.brand){font-size:14px;font-weight:bold;text-decoration:none}
+main{max-width:1150px;margin:auto;padding:35px 22px 70px}
+h1,h2,h3{line-height:1.2}h1{font-size:clamp(34px,6vw,52px);margin:10px 0}
+h2{font-size:clamp(25px,4vw,34px);margin:10px 0 20px}
+h3{font-size:20px;margin:28px 0 10px}p{color:#d2d2d2;margin:0 0 15px}
+.eyebrow{color:#ffd400;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.lead{max-width:790px;font-size:19px}.intro{padding-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 40px}
+.card,article{display:block;background:#101010;border:1px solid #6c6224;border-radius:18px;padding:22px}
+.card{text-decoration:none;color:#fff}.card:hover{border-color:#ffd400}.card h3{margin:10px 0 13px}.card p{font-size:15px}
+article{max-width:850px;margin:0 auto 24px;padding:clamp(20px,4vw,38px)}
+.meta{font-size:13px;color:#aaa;margin-bottom:18px}
+.example{border-left:3px solid #ffd400;background:#1a1a15;border-radius:0 12px 12px 0;padding:17px 20px;margin:18px 0}
+.example p:last-child{margin-bottom:0}.example strong{color:#ffd400}
+ul,ol{padding-left:25px;color:#d2d2d2}li{margin-bottom:7px}
+.sources{border-top:1px solid #404040;margin-top:25px;padding-top:15px;font-size:14px}.sources h3{font-size:16px;margin:0 0 8px}.sources a{overflow-wrap:anywhere}
+.back{font-size:14px;display:inline-block;margin-top:12px}
+footer{border-top:1px solid #333;text-align:center;padding:25px 15px;color:#aaa;font-size:14px}footer a{display:inline-block;margin:0 9px}
+@media(max-width:780px){.cards{grid-template-columns:1fr}nav{gap:12px}main{padding:25px 15px 45px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Main navigation">
+<a class="brand" href="/">Good / <span>Bad</span> News</a>
+<a href="/">Live news</a><a href="/archive">Archive</a><a href="/breakdowns.html" aria-current="page">Explainers</a><a href="/about.html">About Us</a>
+</nav></header>
+<main id="top">
+<section class="intro">
+<div class="eyebrow">We report. You decide.</div>
+<h1>News explained</h1>
+<p class="lead">Behind today's headlines are systems that can be difficult to understand. These original background explainers look at how they work, where their effects differ and what information to check before forming an opinion.</p>
+<p>These articles provide general context, not live updates or recommendations. Primary sources are linked with each article.</p>
+</section>
+<section class="cards" aria-label="Choose an explainer">
+<a class="card" href="#government-shutdown"><div class="eyebrow">Government</div><h3>What actually happens during a government shutdown?</h3><p>Why some services stop, while others keep operating.</p><strong>Read explainer →</strong></a>
+<a class="card" href="#interest-rates"><div class="eyebrow">Business</div><h3>What does a Federal Reserve rate decision change?</h3><p>How policy decisions reach households and employers.</p><strong>Read explainer →</strong></a>
+<a class="card" href="#tariffs"><div class="eyebrow">Economy</div><h3>Who pays a tariff, and who bears the cost?</h3><p>Follow a tariff from the border to the final price.</p><strong>Read explainer →</strong></a>
+</section>
+<article id="government-shutdown">
+<div class="eyebrow">Government · Background explainer</div>
+<h2>What actually happens during a government shutdown?</h2>
+<p class="meta">Good / Bad News · Sources consulted December 29, 2026</p>
+<p>A federal shutdown is not the same as the government ceasing to exist or every public service closing. It is a disruption in the authority to spend money on certain operations. The scope depends on which funding has expired and which activities can legally continue.</p>
+<h3>How a funding gap begins</h3>
+<p>Federal appropriations authorize spending for specified purposes. A regular appropriation may fund an agency for a fiscal year; a continuing resolution can provide temporary funding. When the relevant authority expires without a replacement, an affected agency must examine what work can still proceed. The Government Accountability Office explains that the Antideficiency Act generally prevents agencies from undertaking unfunded operations, subject to limited exceptions.</p>
+<h3>Why the effects are uneven</h3>
+<p>Two questions help explain why one office may be open while another is closed. Does the activity still have a source of available funding? If not, is there a legal basis for continuing it during a lapse? Activities funded separately, including certain mandatory programs, may continue, as can qualifying work to protect people and government property.</p>
+<div class="example"><strong>Illustrative example</strong><p>Imagine two services operating in the same federal department. One is funded through an appropriation that remains available; the other relies on annual funding that has expired. They may have different operating status even though both belong to the same department. This is also why a benefits payment may continue while a related administrative office has limited staffing.</p></div>
+<h3>What it means for employees and the public</h3>
+<p>Some affected employees are temporarily placed on furlough. Others perform functions that are permitted to continue. Services that remain authorized might operate with limited support, which means a headline saying that a program is open does not necessarily describe its wait times or staffing levels.</p>
+<h3>How to evaluate the next shutdown headline</h3>
+<ul><li>Identify the department and funding measure involved.</li><li>Distinguish a proposed shutdown from an actual lapse.</li><li>Check the affected agency's current operations notice rather than assuming every office follows the same schedule.</li></ul>
+<p>A shutdown's duration and consequences cannot be determined from the funding dispute alone. Separate claims about responsibility from the practical question of which government activities are authorized to continue.</p>
+<section class="sources"><h3>Primary sources</h3><ol>
+<li><a href="https://www.gao.gov/legal/appropriations-law/lapses-in-appropriations">Government Accountability Office — Shutdowns and lapses in appropriations</a>.</li>
+<li><a href="https://www.opm.gov/policy-data-oversight/pay-leave/furlough-guidance/tabs/shutdown-furlough/">Office of Personnel Management — Shutdown furlough guidance</a>.</li>
+</ol></section><a class="back" href="#top">↑ All explainers</a>
+</article>
+<article id="interest-rates">
+<div class="eyebrow">Business · Background explainer</div>
+<h2>What does a Federal Reserve rate decision change?</h2>
+<p class="meta">Good / Bad News · Sources consulted December 29, 2026</p>
+<p>Rate announcements often sound as if one decision changes the price of every loan immediately. The connection is more complicated. The Federal Reserve influences the conditions under which money is borrowed and lent; banks and other financial institutions still set many of the actual rates people encounter.</p>
+<h3>What policymakers are setting</h3>
+<p>The Federal Open Market Committee establishes a target range for a short-term interest rate in the market for overnight funds between institutions. The Fed uses this policy to pursue stable prices and high sustainable employment. That target is not itself a mortgage rate, credit card rate or savings account rate.</p>
+<h3>How a policy change can spread</h3>
+<p>Lower short-term rates can reduce some borrowing costs and encourage consumer purchases and business investment. Increased demand may support hiring but can also increase pressure on prices. Higher rates can restrain demand and help reduce inflationary pressure while making some spending and investment less attractive.</p>
+<div class="example"><strong>Illustrative example</strong><p>Suppose a company has a $100,000 one-year loan whose interest rate changes from 7% to 6%. In a simple interest example with no fees or principal repayments, annual interest would fall from $7,000 to $6,000. If its existing loan is fixed at 7%, that policy change alone would not alter the contractual rate. These are hypothetical numbers, not actual offers or a forecast.</p></div>
+<h3>Why effects do not arrive together</h3>
+<p>Markets can respond to expectations before the Fed announces a decision. Households with fixed-rate debt may experience little immediate change in payments, while new borrowers may face different terms. The response of employers, consumer prices and the labor market can take longer. Other influences, such as energy costs, productivity and supply disruptions, may reinforce or offset policy effects.</p>
+<h3>What to look for in coverage</h3>
+<ul><li>Separate the announced target from specific consumer loan rates.</li><li>Look at the policymakers' explanation and economic data, not just whether the rate moved up or down.</li><li>Distinguish observed changes from predictions about future prices or employment.</li></ul>
+<p>The same policy decision can affect savers, borrowers and employers in different ways. Its wider impact depends on both the starting condition of the economy and what happens next.</p>
+<section class="sources"><h3>Primary sources</h3><ol>
+<li><a href="https://www.federalreserve.gov/aboutthefed/fedexplained/monetary-policy.htm">Federal Reserve — How monetary policy works</a>.</li>
+<li><a href="https://www.federalreserve.gov/faqs/money_12856.htm">Federal Reserve — How policy affects inflation and employment</a>.</li>
+<li><a href="https://www.federalreserve.gov/faqs/why-do-interest-rates-matter.htm">Federal Reserve — Why interest rates matter</a>.</li>
+</ol></section><a class="back" href="#top">↑ All explainers</a>
+</article>
+<article id="tariffs">
+<div class="eyebrow">Economy · Background explainer</div>
+<h2>Who pays a tariff, and who bears the cost?</h2>
+<p class="meta">Good / Bad News · Sources consulted December 29, 2026</p>
+<p>A tariff is a duty applied to imported merchandise. Two different questions are often combined in political debates: who is responsible for paying customs and who ultimately absorbs the economic cost. The answers are related, but they are not necessarily the same.</p>
+<h3>What happens at the border</h3>
+<p>U.S. Customs and Border Protection identifies the importer of record as the party responsible for duties and taxes owed on an entry. For an ordinary percentage-based tariff, the amount depends on the applicable duty rate and customs value. Rates, product classifications, origin rules and exemptions can make the actual calculation more complicated.</p>
+<div class="example"><strong>Illustrative example</strong><p>Consider imported equipment with a customs value of $100. A hypothetical 10% tariff adds $10 in duty, before any other charges. If a retailer passes $6 of that cost to its customer and absorbs $4, the added retail cost is not equal to the full duty. A supplier might also lower its price, changing the economics again. The example is simplified and does not represent any current tariff rate.</p></div>
+<h3>Possible effects across an industry</h3>
+<p>A duty can make affected imported goods less competitive, creating opportunities for producers that do not face the same added cost. At the same time, companies that use those imported goods as inputs may face higher expenses. The effects can depend on whether buyers can switch suppliers, the availability of domestic alternatives and how strongly customers respond to prices.</p>
+<h3>What past evidence illustrates</h3>
+<p>A March 2023 U.S. International Trade Commission study assessed certain U.S. steel, aluminum and China-related tariffs during 2018–2021. It estimated that, on average, U.S. importers faced nearly the full tariff cost at the import stage in that study period, as import prices rose with the tariffs. For the affected steel products, it estimated a 24% decrease in imports and a 1.9% increase in U.S. production under the studied tariffs. These estimates applied to specific measures and industries, not to every tariff or every future situation. The study also found higher costs for some industries using the affected metals.</p>
+<h3>Questions to ask about a tariff announcement</h3>
+<ul><li>Which products, origins, effective dates and exclusions are covered?</li><li>Is a quoted percentage a duty rate, an estimated price change or a change in imports?</li><li>Does the evidence concern importers, domestic producers, consumers or downstream employers?</li></ul>
+<p>These distinctions help readers compare different claims without treating every industry or household as if it experiences the same result.</p>
+<section class="sources"><h3>Primary sources</h3><ol>
+<li><a href="https://www.cbp.gov/sites/default/files/documents/icp073_3.pdf">U.S. Customs and Border Protection — Entry of merchandise</a>.</li>
+<li><a href="https://www.usitc.gov/press_room/news_release/2023/er0315_63679.htm">U.S. International Trade Commission — 2023 findings on Section 232 and Section 301 tariffs</a>.</li>
+</ol></section><a class="back" href="#top">↑ All explainers</a>
+</article>
+<p style="max-width:850px;margin:30px auto 0;font-size:15px">Have a correction or a topic you would like explained? <a href="/contact.html">Contact Good / Bad News</a>. Read our <a href="/editorial-policy.html">editorial standards</a>.</p>
+</main>
+<footer><a href="/">Live news</a><a href="/about.html">About Us</a><a href="/editorial-policy.html">Editorial Standards</a><a href="/privacy.html">Privacy Policy</a><a href="/contact.html">Contact Us</a></footer>
+</body></html>
